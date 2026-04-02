@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab Manufaktur Elektronika</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0a1628;
+  --navy2: #0f1f3d;
+  --blue: #1a3a6b;
+  --accent: #e8a020;
+  --accent2: #f5c35a;
+  --text: #e2e8f0;
+  --muted: #7a8fa8;
+  --border: rgba(255,255,255,0.08);
+  --card: rgba(255,255,255,0.04);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+body { font-family: 'IBM Plex Sans', sans-serif; background: var(--navy); color: var(--text); overflow-x: hidden; }
+
+/* CIRCUIT PATTERN BACKGROUND */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(26,58,107,0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,58,107,0.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0 3rem; height: 64px;
+  background: rgba(10,22,40,0.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.nav-logo-box {
+  width: 36px; height: 36px; background: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'IBM Plex Mono', monospace; font-weight: 500;
+  color: #000; font-size: 0.75rem; letter-spacing: -0.03em;
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+.nav-name { font-size: 0.9rem; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+.nav-sub { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+.nav-links { display: flex; gap: 0; list-style: none; }
+.nav-links a {
+  display: block; padding: 0.5rem 1.1rem; font-size: 0.82rem;
+  color: var(--muted); text-decoration: none; letter-spacing: 0.04em;
+  transition: color 0.2s; position: relative;
+}
+.nav-links a:hover { color: var(--accent); }
+.nav-links .active { color: var(--accent); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative; min-height: 90vh;
+  display: flex; align-items: center; padding: 5rem 3rem 4rem;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background: 
+    radial-gradient(ellipse 80% 60% at 60% 40%, rgba(26,58,107,0.5) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 80% 60%, rgba(232,160,32,0.08) 0%, transparent 60%);
+}
+/* PCB decorative lines */
+.hero-bg::after {
+  content: '';
+  position: absolute; right: 5%; top: 20%; width: 380px; height: 380px;
+  border: 1px solid rgba(232,160,32,0.12);
+  border-radius: 2px;
+  box-shadow: 
+    inset 0 0 0 20px rgba(232,160,32,0.04),
+    inset 0 0 0 80px rgba(26,58,107,0.15),
+    0 0 60px rgba(232,160,32,0.06);
+  transform: rotate(12deg);
+}
+.hero-content { position: relative; z-index: 1; max-width: 680px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+  color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+  border: 1px solid rgba(232,160,32,0.3); border-radius: 2px;
+  padding: 0.35rem 0.9rem; margin-bottom: 2rem;
+}
+.hero-badge::before { content: '◆'; font-size: 0.5rem; }
+h1 {
+  font-size: clamp(2.4rem, 4.5vw, 3.6rem); font-weight: 600;
+  line-height: 1.1; margin-bottom: 1.5rem; letter-spacing: -0.02em;
+}
+h1 .hl { color: var(--accent); }
+.hero-desc { font-size: 1rem; color: var(--muted); line-height: 1.75; margin-bottom: 2.5rem; max-width: 520px; font-weight: 300; }
+.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
+.btn {
+  padding: 0.75rem 1.6rem; font-size: 0.85rem; font-weight: 500;
+  border-radius: 2px; cursor: pointer; text-decoration: none;
+  font-family: 'IBM Plex Sans', sans-serif; letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--accent); color: #000; border: none; }
+.btn-primary:hover { background: var(--accent2); }
+.btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,0.2); }
+.btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+.hero-stats {
+  display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+}
+.stat-val {
+  font-family: 'IBM Plex Mono', monospace; font-size: 1.8rem;
+  font-weight: 500; color: var(--accent);
+}
+.stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.3rem; letter-spacing: 0.04em; }
+
+/* ===== SECTIONS ===== */
+section { padding: 5rem 3rem; position: relative; z-index: 1; }
+.section-header { margin-bottom: 3rem; }
+.section-tag {
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.7rem;
+  color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase;
+  margin-bottom: 0.6rem; display: block;
+}
+h2 { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.02em; }
+.section-sep {
+  width: 40px; height: 2px; background: var(--accent);
+  margin-top: 1rem;
+}
+
+/* ===== LAYANAN ===== */
+.layanan-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.layanan-card {
+  background: var(--navy); padding: 2rem 1.8rem;
+  transition: background 0.2s; cursor: default;
+}
+.layanan-card:hover { background: rgba(26,58,107,0.5); }
+.layanan-icon {
+  width: 44px; height: 44px; margin-bottom: 1.2rem;
+  background: rgba(232,160,32,0.1); border: 1px solid rgba(232,160,32,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+.layanan-title { font-size: 1rem; font-weight: 600; margin-bottom: 0.6rem; }
+.layanan-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; }
+
+/* ===== BERITA ===== */
+.berita-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.berita-card {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 1.8rem; border-radius: 1px; transition: border-color 0.2s;
+}
+.berita-card:hover { border-color: rgba(232,160,32,0.3); }
+.berita-tag {
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.68rem;
+  color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 0.75rem; display: block;
+}
+.berita-title { font-size: 1rem; font-weight: 500; margin-bottom: 0.6rem; line-height: 1.4; }
+.berita-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.6; margin-bottom: 1.2rem; }
+.berita-meta { font-size: 0.75rem; color: #3d5471; font-family: 'IBM Plex Mono', monospace; }
+.berita-link { color: var(--accent); text-decoration: none; font-size: 0.82rem; font-weight: 500; }
+.berita-link:hover { text-decoration: underline; }
+
+/* ===== PENGUMUMAN ===== */
+.pengumuman-list { display: flex; flex-direction: column; gap: 1px; border: 1px solid var(--border); }
+.pengumuman-item {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1.2rem 1.5rem; background: var(--card);
+  border-bottom: 1px solid var(--border); transition: background 0.2s; cursor: pointer;
+}
+.pengumuman-item:last-child { border-bottom: none; }
+.pengumuman-item:hover { background: rgba(26,58,107,0.3); }
+.pengumuman-date {
+  font-family: 'IBM Plex Mono', monospace; font-size: 0.72rem;
+  color: var(--accent); min-width: 80px;
+}
+.pengumuman-title { font-size: 0.9rem; flex: 1; }
+.pengumuman-badge {
+  font-size: 0.68rem; padding: 0.2rem 0.6rem;
+  background: rgba(232,160,32,0.1); color: var(--accent);
+  border: 1px solid rgba(232,160,32,0.25); border-radius: 2px;
+  font-family: 'IBM Plex Mono', monospace; letter-spacing: 0.06em; white-space: nowrap;
+}
+
+/* ===== TENTANG ===== */
+.tentang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+@media (max-width: 768px) { .tentang-grid { grid-template-columns: 1fr; } }
+.tentang-desc { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 1.5rem; font-weight: 300; }
+.tentang-visual {
+  background: var(--card); border: 1px solid var(--border);
+  padding: 2rem; border-radius: 1px;
+}
+.fasilitas-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+.fasilitas-list li {
+  display: flex; align-items: center; gap: 0.8rem;
+  font-size: 0.88rem; padding: 0.7rem 0; border-bottom: 1px solid var(--border);
+}
+.fasilitas-list li:last-child { border-bottom: none; }
+.fasilitas-list li::before {
+  content: '◆'; color: var(--accent); font-size: 0.4rem; flex-shrink: 0;
+}
+
+/* ===== KONTAK ===== */
+.kontak-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+@media (max-width: 768px) { .kontak-grid { grid-template-columns: 1fr; } }
+.kontak-info { display: flex; flex-direction: column; gap: 1.5rem; }
+.kontak-item { display: flex; gap: 1rem; align-items: flex-start; }
+.kontak-icon {
+  width: 36px; height: 36px; flex-shrink: 0;
+  background: rgba(232,160,32,0.08); border: 1px solid rgba(232,160,32,0.2);
+  display: flex; align-items: center; justify-content: center; font-size: 0.9rem;
+}
+.kontak-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 0.2rem; }
+.kontak-val { font-size: 0.9rem; }
+.kontak-form { display: flex; flex-direction: column; gap: 1rem; }
+.form-group input, .form-group textarea {
+  width: 100%; background: var(--card); border: 1px solid var(--border);
+  color: var(--text); font-family: 'IBM Plex Sans', sans-serif; font-size: 0.88rem;
+  padding: 0.75rem 1rem; border-radius: 2px; outline: none;
+  transition: border-color 0.2s;
+}
+.form-group input:focus, .form-group textarea:focus { border-color: rgba(232,160,32,0.4); }
+.form-group textarea { resize: vertical; min-height: 100px; }
+.form-group input::placeholder, .form-group textarea::placeholder { color: var(--muted); }
+
+/* ===== FOOTER ===== */
+footer {
+  padding: 3rem; border-top: 1px solid var(--border); position: relative; z-index: 1;
+  display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+}
+@media (max-width: 768px) { footer { grid-template-columns: 1fr; } }
+.footer-about { font-size: 0.83rem; color: var(--muted); line-height: 1.7; margin-top: 0.75rem; }
+.footer-heading { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 1rem; font-family: 'IBM Plex Mono', monospace; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.footer-links a { font-size: 0.83rem; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--accent); }
+.footer-bottom {
+  grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-copy { font-size: 0.78rem; color: #2d4060; font-family: 'IBM Plex Mono', monospace; }
+.footer-copy span { color: var(--accent); }
+
+/* ===== MOBILE NAV ===== */
+@media (max-width: 768px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 4rem 1.5rem 3rem; }
+  section { padding: 4rem 1.5rem; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  footer { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-box">LME</div>
+    <div>
+      <div class="nav-name">Lab Manufaktur Elektronika</div>
+      <div class="nav-sub">Laboratorium Pendidikan &amp; Riset</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#beranda" class="active">Beranda</a></li>
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#berita">Berita</a></li>
+    <li><a href="#pengumuman">Pengumuman</a></li>
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="beranda">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Laboratorium Pendidikan &amp; Riset</div>
+    <h1>Lab <span class="hl">Manufaktur</span><br>Elektronika</h1>
+    <p class="hero-desc">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam,
+      quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+    <div class="hero-cta">
+      <a href="#layanan" class="btn btn-primary">Lihat Layanan</a>
+      <a href="#tentang" class="btn btn-outline">Tentang Lab</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">20+</div>
+        <div class="stat-label">Peralatan Produksi</div>
+      </div>
+      <div>
+        <div class="stat-val">150+</div>
+        <div class="stat-label">Proyek / Tahun</div>
+      </div>
+      <div>
+        <div class="stat-val">8</div>
+        <div class="stat-label">Tenaga Ahli</div>
+      </div>
+      <div>
+        <div class="stat-val">10 th</div>
+        <div class="stat-label">Berpengalaman</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LAYANAN ===== -->
+<section id="layanan">
+  <div class="section-header">
+    <span class="section-tag">// layanan</span>
+    <h2>Fasilitas &amp; Layanan</h2>
+    <div class="section-sep"></div>
+  </div>
+  <div class="layanan-grid">
+    <div class="layanan-card">
+      <div class="layanan-icon">🖨️</div>
+      <div class="layanan-title">Desain &amp; Fabrikasi PCB</div>
+      <p class="layanan-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">⚙️</div>
+      <div class="layanan-title">Assembly &amp; Soldering</div>
+      <p class="layanan-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam quis nostrud exercitation ullamco.</p>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">🔬</div>
+      <div class="layanan-title">Pengujian &amp; Inspeksi</div>
+      <p class="layanan-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse.</p>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">🖥️</div>
+      <div class="layanan-title">Praktikum Manufaktur</div>
+      <p class="layanan-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Excepteur sint occaecat cupidatat non proident sunt in culpa.</p>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">📐</div>
+      <div class="layanan-title">Prototipe &amp; RBL</div>
+      <p class="layanan-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut labore et dolore magna aliqua enim ad minim veniam.</p>
+    </div>
+    <div class="layanan-card">
+      <div class="layanan-icon">📋</div>
+      <div class="layanan-title">Konsultasi Teknis</div>
+      <p class="layanan-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BERITA ===== -->
+<section id="berita" style="background: rgba(15,31,61,0.3);">
+  <div class="section-header">
+    <span class="section-tag">// berita</span>
+    <h2>Berita &amp; Kegiatan</h2>
+    <div class="section-sep"></div>
+  </div>
+  <div class="berita-grid">
+    <div class="berita-card">
+      <span class="berita-tag">Praktikum</span>
+      <div class="berita-title">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod</div>
+      <p class="berita-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua ut enim.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem;">
+        <span class="berita-meta">15 Maret 2025</span>
+        <a href="#" class="berita-link">Baca selengkapnya →</a>
+      </div>
+    </div>
+    <div class="berita-card">
+      <span class="berita-tag">Pelatihan</span>
+      <div class="berita-title">Ut enim ad minim veniam quis nostrud exercitation ullamco laboris</div>
+      <p class="berita-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem;">
+        <span class="berita-meta">02 Feb 2025</span>
+        <a href="#" class="berita-link">Baca selengkapnya →</a>
+      </div>
+    </div>
+    <div class="berita-card">
+      <span class="berita-tag">RBL</span>
+      <div class="berita-title">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum</div>
+      <p class="berita-desc">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:1rem;">
+        <span class="berita-meta">20 Jan 2025</span>
+        <a href="#" class="berita-link">Baca selengkapnya →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PENGUMUMAN ===== -->
+<section id="pengumuman">
+  <div class="section-header">
+    <span class="section-tag">// pengumuman</span>
+    <h2>Pengumuman</h2>
+    <div class="section-sep"></div>
+  </div>
+  <div class="pengumuman-list">
+    <div class="pengumuman-item">
+      <span class="pengumuman-date">Apr 2025</span>
+      <span class="pengumuman-title">Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor</span>
+      <span class="pengumuman-badge">BARU</span>
+    </div>
+    <div class="pengumuman-item">
+      <span class="pengumuman-date">Mar 2025</span>
+      <span class="pengumuman-title">Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi</span>
+      <span class="pengumuman-badge">PENTING</span>
+    </div>
+    <div class="pengumuman-item">
+      <span class="pengumuman-date">Mar 2025</span>
+      <span class="pengumuman-title">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore</span>
+      <span class="pengumuman-badge">INFO</span>
+    </div>
+    <div class="pengumuman-item">
+      <span class="pengumuman-date">Feb 2025</span>
+      <span class="pengumuman-title">Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia</span>
+      <span class="pengumuman-badge">INFO</span>
+    </div>
+    <div class="pengumuman-item">
+      <span class="pengumuman-date">Jan 2025</span>
+      <span class="pengumuman-title">Deserunt mollit anim id est laborum sed perspiciatis unde omnis iste natus</span>
+      <span class="pengumuman-badge">INFO</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TENTANG ===== -->
+<section id="tentang" style="background: rgba(15,31,61,0.3);">
+  <div class="section-header">
+    <span class="section-tag">// tentang</span>
+    <h2>Tentang Laboratorium</h2>
+    <div class="section-sep"></div>
+  </div>
+  <div class="tentang-grid">
+    <div>
+      <p class="tentang-desc">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+      </p>
+      <p class="tentang-desc">
+        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+      </p>
+      <a href="#kontak" class="btn btn-outline" style="display:inline-block; margin-top:0.5rem;">Hubungi Kami</a>
+    </div>
+    <div class="tentang-visual">
+      <div class="footer-heading">Fasilitas Utama</div>
+      <ul class="fasilitas-list">
+        <li>Mesin Reflow Oven &amp; Wave Solder</li>
+        <li>Pick &amp; Place Machine (SMT)</li>
+        <li>PCB Etching &amp; Drilling Station</li>
+        <li>AOI — Automated Optical Inspection</li>
+        <li>Ruang Bersih (Clean Room) Mini</li>
+        <li>Oscilloscope &amp; Spectrum Analyzer</li>
+        <li>Workstation Desain PCB (EDA Tools)</li>
+        <li>Fasilitas 3D Printing untuk Enclosure</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section id="kontak">
+  <div class="section-header">
+    <span class="section-tag">// kontak</span>
+    <h2>Hubungi Kami</h2>
+    <div class="section-sep"></div>
+  </div>
+  <div class="kontak-grid">
+    <div class="kontak-info">
+      <div class="kontak-item">
+        <div class="kontak-icon">📍</div>
+        <div>
+          <div class="kontak-label">Lokasi</div>
+          <div class="kontak-val">Gedung PAU Lt. 2<br>Institut Teknologi Bandung</div>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">📧</div>
+        <div>
+          <div class="kontak-label">Email</div>
+          <div class="kontak-val">labmanu@itb.ac.id</div>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">📞</div>
+        <div>
+          <div class="kontak-label">Telepon</div>
+          <div class="kontak-val">(022) 1234-5678</div>
+        </div>
+      </div>
+      <div class="kontak-item">
+        <div class="kontak-icon">🕐</div>
+        <div>
+          <div class="kontak-label">Jam Operasional</div>
+          <div class="kontak-val">Senin – Jumat, 08.00 – 16.00 WIB</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="kontak-form">
+        <div class="form-group"><input type="text" placeholder="Nama lengkap"></div>
+        <div class="form-group"><input type="email" placeholder="Alamat email"></div>
+        <div class="form-group"><input type="text" placeholder="Subjek / keperluan"></div>
+        <div class="form-group"><textarea placeholder="Pesan Anda..."></textarea></div>
+        <button class="btn btn-primary" style="align-self:flex-start;">Kirim Pesan</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div>
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:0.5rem;">
+      <div class="nav-logo-box" style="width:30px; height:30px; font-size:0.65rem;">LME</div>
+      <span style="font-weight:600; font-size:0.9rem;">Lab Manufaktur Elektronika</span>
+    </div>
+    <p class="footer-about">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.</p>
+  </div>
+  <div>
+    <div class="footer-heading">Navigasi</div>
+    <ul class="footer-links">
+      <li><a href="#beranda">Beranda</a></li>
+      <li><a href="#layanan">Layanan</a></li>
+      <li><a href="#berita">Berita</a></li>
+      <li><a href="#pengumuman">Pengumuman</a></li>
+      <li><a href="#tentang">Tentang</a></li>
+    </ul>
+  </div>
+  <div>
+    <div class="footer-heading">Tautan</div>
+    <ul class="footer-links">
+      <li><a href="#">Download Modul</a></li>
+      <li><a href="#">Pendaftaran Praktikum</a></li>
+      <li><a href="#">Galeri Lab</a></li>
+      <li><a href="#">Struktur Pengelola</a></li>
+      <li><a href="#kontak">Hubungi Kami</a></li>
+    </ul>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 <span>Lab Manufaktur Elektronika</span>. All rights reserved.</span>
+    <span class="footer-copy">Dibuat dengan HTML, CSS &amp; JavaScript</span>
+  </div>
+</footer>
+
+<script>
+// Smooth active nav highlight on scroll
+const sections = document.querySelectorAll('section[id], .hero[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if (a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>
